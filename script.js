@@ -1,7 +1,59 @@
+const { createClient } = supabase;
+const supabaseClient = createClient(
+  "https://tsvgefcrrcdtzsjssnoa.supabase.co",
+  "sb_publishable_FeEl-Ikhs-m5aTwWys-LVw_XZ42Q-_x"
+);
+
 const canvas = document.getElementById("cat-game");
 const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("cat-score");
 const restartBtn = document.getElementById("game-restart-btn");
+const leaderboardEl = document.getElementById("leaderboard-text");
+
+async function refreshLeaderboard() {
+  const { data, error } = await supabaseClient
+    .from("game_scores")
+    .select("nickname, catches")
+    .order("catches", { ascending: false })
+    .limit(1);
+
+  if (error || !data || data.length === 0) {
+    leaderboardEl.textContent = "Henüz kimse fare yakalamadı, ilk sen ol! 🐭";
+    return;
+  }
+
+  leaderboardEl.textContent = `🏆 En çok fare yakalayan: ${data[0].nickname} — ${data[0].catches}`;
+}
+
+async function submitScore(nickname, catches) {
+  const { data: existing } = await supabaseClient
+    .from("game_scores")
+    .select("catches")
+    .eq("nickname", nickname)
+    .maybeSingle();
+
+  if (!existing || catches > existing.catches) {
+    await supabaseClient
+      .from("game_scores")
+      .upsert({ nickname, catches, updated_at: new Date().toISOString() });
+  }
+
+  refreshLeaderboard();
+}
+
+function handleGameOver() {
+  if (score <= 0) return;
+
+  let nickname = localStorage.getItem("catGameNickname");
+  if (!nickname) {
+    nickname = (window.prompt("Skorunu kaydetmek için bir nickname gir:") || "").trim();
+    if (nickname) localStorage.setItem("catGameNickname", nickname);
+  }
+
+  if (nickname) {
+    submitScore(nickname, score).catch(() => {});
+  }
+}
 
 const GROUND_Y = 160;
 const GRAVITY = 0.6;
@@ -100,6 +152,7 @@ function update() {
     if (boxesOverlap(catBox, oBox)) {
       gameOver = true;
       restartBtn.style.display = "inline-block";
+      handleGameOver();
     }
   }
 
@@ -182,3 +235,4 @@ window.addEventListener("keydown", (e) => {
 restartBtn.addEventListener("click", resetGame);
 
 requestAnimationFrame(loop);
+refreshLeaderboard();

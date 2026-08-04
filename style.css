@@ -326,6 +326,12 @@ body {
   color: var(--text);
 }
 
+.leaderboard {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
 /* Animated background lights */
 .bg-lights {
   position: fixed;
