@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilge Bilgin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-lights" aria-hidden="true">
+    <span class="light light-1"></span>
+    <span class="light light-2"></span>
+    <span class="light light-3"></span>
+  </div>
+
+  <nav class="navbar">
+    <a href="#hero" class="nav-logo">Bilge Bilgin</a>
+    <div class="nav-links">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#basarilar">Başarılar</a>
+      <a href="#kitaplar">Kitaplar</a>
+      <a href="#baglantilar">Bağlantılar</a>
+      <a href="#surpriz">Sürpriz</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+  </nav>
+
+  <header id="hero" class="hero">
+    <div class="avatar-placeholder">BB</div>
+    <h1>Bilge Bilgin</h1>
+    <p class="tagline">Robert Kolej'de lise öğrencisiyim, öğrenmeye ve üretmeye meraklıyım.</p>
+    <a href="#hakkimda" class="btn btn-primary">Beni Tanı ↓</a>
+  </header>
+
+  <section id="hakkimda" class="section">
+    <h2>Hakkımda</h2>
+    <p class="about-text">
+      Robert Kolej'de lise öğrencisiyim. 2025 LGS'de Türkiye genelinde ilk 1400 öğrenci arasına girdim.
+      Beş yıldır voleybol oynuyorum; geçtiğimiz sezon takımımla grup birincisi olup bölge finallerine katıldık.
+      Ayrıca yüzme takımımla iki kez Adana şampiyonluğu yaşadım.
+      Şu anda Exposure AI Academy'de web geliştirme ve yapay zekâ üzerine çalışıyorum.
+    </p>
+    <div class="tags">
+      <span class="tag">Voleybol</span>
+      <span class="tag">Yüzme</span>
+      <span class="tag">Yapay Zekâ</span>
+      <span class="tag">Web Geliştirme</span>
+    </div>
+  </section>
+
+  <section id="basarilar" class="section">
+    <h2>Başarılar</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>LGS 2025 — Türkiye Geneli İlk 1400</h3>
+        <p>2025 LGS sınavında Türkiye genelinde ilk 1400 öğrenci arasında yer aldım.</p>
+      </div>
+      <div class="card">
+        <h3>Yüzme — İki Kez Adana Birincisi</h3>
+        <p>Yüzme takımımla iki kez Adana birinciliği elde ettik.</p>
+      </div>
+      <div class="card">
+        <h3>Voleybol — Grup Birincisi &amp; Bölge Finalleri</h3>
+        <p>Beş yıldır voleybol oynuyorum. Geçtiğimiz sezon takımımla grup birincisi olduk ve bölge finallerine katıldık.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitaplar" class="section">
+    <h2>Sevdiğim Kitaplar</h2>
+    <div class="book-grid">
+      <div class="book-card">
+        <div class="book-cover-wrap">
+          <img src="images/wonder.png" alt="Wonder kitap kapağı"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="book-cover-placeholder">Wonder</div>
+        </div>
+        <p class="book-title">Wonder</p>
+        <p class="book-author">R.J. Palacio</p>
+      </div>
+      <div class="book-card">
+        <div class="book-cover-wrap">
+          <img src="images/one-of-us-is-lying.png" alt="One of Us Is Lying kitap kapağı"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="book-cover-placeholder">One of Us Is Lying</div>
+        </div>
+        <p class="book-title">One of Us Is Lying</p>
+        <p class="book-author">Karen M. McManus</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="baglantilar" class="section">
+    <h2>Bağlantılar</h2>
+    <div class="links-grid">
+      <a href="https://instagram.com/bilgebilgnn" target="_blank" rel="noopener" class="link-card">
+        <span class="link-icon">📷</span>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="surpriz" class="section surprise-section">
+    <h2>Kediyi Fareyi Yakalasın! 🐱</h2>
+    <p>Zıplamak için oyunun üstüne tıkla ya da boşluk tuşuna bas. Kaktüslerin üzerinden atla, fareyi yakalamaya çalış!</p>
+    <canvas id="cat-game" class="game-canvas" width="600" height="200"></canvas>
+    <p class="game-score">Yakalanan fare: <span id="cat-score">0</span></p>
+    <button id="game-restart-btn" class="btn btn-accent" style="display:none;">Tekrar Oyna</button>
+  </section>
+
+  <section id="iletisim" class="section">
+    <h2>İletişim</h2>
+    <p>Bana ulaşmak istersen aşağıdaki e-postadan yazabilirsin.</p>
+    <a href="mailto:bilgebilgin1506@gmail.com" class="btn btn-primary">bilgebilgin1506@gmail.com</a>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Bilge Bilgin</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
